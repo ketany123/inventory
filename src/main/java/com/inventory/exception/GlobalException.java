@@ -1,6 +1,7 @@
 package com.inventory.exception;
 
 import com.inventory.dto.ErrorResponseDto;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -59,5 +60,20 @@ public class GlobalException {
         );
         return ResponseEntity.status(400).body(errorResponseDto);
     }
+
+    @ExceptionHandler(InsufficientStockException.class)
+    public ResponseEntity<ErrorResponseDto> handleInsufficientStock(
+            InsufficientStockException exception) {
+
+        ErrorResponseDto error = new ErrorResponseDto(
+                LocalDateTime.now().toString(),
+                409,
+                "Conflict",
+                exception.getMessage()
+        );
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    }
+
 
 }
