@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Entity
 @Table(name = "warehouse")
 @Getter
@@ -32,6 +34,9 @@ public class Warehouse {
     @Column(nullable = false, length = 255)
     private String location;
     private Boolean active=true;
+
+    @OneToMany(mappedBy = "warehouse")
+    private List<PurchaseOrder> purchaseOrder;
 
 
 }
